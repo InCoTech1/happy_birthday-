@@ -39,7 +39,7 @@ body{
   -webkit-tap-highlight-color:transparent;
 }
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
-button:focus-visible,a:focus-visible,label:focus-within{outline:2px solid var(--gold);outline-offset:3px}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 
 #sparkles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
 .sp{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:var(--peach);opacity:0;left:var(--x);top:var(--y);box-shadow:0 0 8px 2px rgba(255,201,168,.55);animation:twinkle var(--d) ease-in-out infinite;animation-delay:var(--l)}
@@ -81,23 +81,20 @@ h1,h2{font-family:var(--display);font-weight:500;margin:0;text-wrap:balance;lett
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 
 /* photos */
-.collage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 18px;width:min(100%,760px);padding:6px}
-.polaroid{display:block;background:var(--paper);padding:10px 10px 8px;border-radius:4px;box-shadow:0 14px 30px rgba(0,0,0,.4);transform:rotate(var(--r));transition:transform .25s;cursor:pointer;color:var(--paper-ink)}
-.polaroid:hover{transform:rotate(0) scale(1.04);z-index:2}
-.polaroid:nth-child(1){--r:-3deg}.polaroid:nth-child(2){--r:2deg;margin-top:14px}.polaroid:nth-child(3){--r:-1.5deg}
-.polaroid:nth-child(4){--r:2.5deg}.polaroid:nth-child(5){--r:-2.5deg;margin-top:14px}.polaroid:nth-child(6){--r:1.5deg}
-.ph{position:relative;aspect-ratio:4/5;border-radius:2px;overflow:hidden;display:grid;place-items:center;background:linear-gradient(150deg,var(--a),var(--b))}
-.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ph svg{width:34%;height:34%;color:rgba(74,34,56,.45)}
+.collage{columns:3;column-gap:18px;width:min(100%,760px);padding:6px}
+.polaroid{margin:0 0 22px;display:inline-block;width:100%;break-inside:avoid;background:var(--paper);padding:10px 10px 8px;border-radius:4px;box-shadow:0 14px 30px rgba(0,0,0,.4);transform:rotate(var(--r));transition:transform .25s;color:var(--paper-ink)}
+.polaroid:hover{transform:rotate(0) scale(1.04);position:relative;z-index:2}
+.polaroid:nth-child(1){--r:-3deg}.polaroid:nth-child(2){--r:2deg}.polaroid:nth-child(3){--r:-1.5deg}
+.polaroid:nth-child(4){--r:2.5deg}.polaroid:nth-child(5){--r:-2.5deg}.polaroid:nth-child(6){--r:1.5deg}
+.ph{position:relative;border-radius:2px;overflow:hidden;background:#3a2236}
+.ph img{display:block;width:100%;height:auto}
 .cap{font-family:var(--hand);font-size:22px;text-align:center;padding-top:6px;line-height:1}
-.note{font-size:13px;color:var(--muted);margin:4px 0 0}
 
 /* music */
 .player{width:min(100%,460px);background:var(--glass);border:1px solid var(--line);border-radius:28px;padding:28px 24px 24px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:flex;flex-direction:column;align-items:center;gap:20px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
 .cd{width:min(62vw,210px);aspect-ratio:1;border-radius:50%;position:relative;background:conic-gradient(from 30deg,#ffd1e3,#c9b6ff,#b6e8ff,#fff0c2,#ffc2d6,#d6c2ff,#ffd1e3);box-shadow:0 10px 30px rgba(255,143,177,.35),inset 0 0 0 6px rgba(255,255,255,.18);animation:spin 7s linear infinite}
-.cd.on{animation-play-state:running}
 .cd::before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 5px,rgba(255,255,255,.12) 5px 6px)}
-.cd::after{content:"";position:absolute;inset:36%;border-radius:50%;background:var(--bg2);box-shadow:0 0 0 6px rgba(255,255,255,.55);}
+.cd::after{content:"";position:absolute;inset:36%;border-radius:50%;background:var(--bg2);box-shadow:0 0 0 6px rgba(255,255,255,.55)}
 .cd i{position:absolute;inset:47%;border-radius:50%;background:var(--bg);z-index:2}
 @keyframes spin{to{transform:rotate(360deg)}}
 .track{margin:0;font-family:var(--display);font-size:26px;font-style:italic}
@@ -109,11 +106,6 @@ h1,h2{font-family:var(--display);font-weight:500;margin:0;text-wrap:balance;lett
 .btn.ghost{border:1px solid var(--line);color:var(--ink);background:var(--glass)}
 .btn.ghost:hover{background:var(--glass-strong)}
 .btn svg{width:18px;height:18px}
-.bars{display:flex;gap:3px;align-items:flex-end;height:16px}
-.bars b{width:3px;background:var(--rose);border-radius:2px;height:4px}
-.on-air .bars b{animation:eq .8s ease-in-out infinite}
-.on-air .bars b:nth-child(2){animation-delay:.2s}.on-air .bars b:nth-child(3){animation-delay:.4s}
-@keyframes eq{0%,100%{height:4px}50%{height:16px}}
 
 /* letter */
 .letter{width:min(100%,520px);background:var(--paper);color:var(--paper-ink);border-radius:6px;padding:38px clamp(22px,6vw,42px) 34px;text-align:left;position:relative;box-shadow:0 26px 60px rgba(0,0,0,.45);transform:rotate(-1deg);animation:unfold .9s cubic-bezier(.2,.8,.2,1) both;background-image:repeating-linear-gradient(transparent 0 33px,rgba(74,34,56,.09) 33px 34px)}
@@ -150,12 +142,10 @@ h1,h2{font-family:var(--display);font-weight:500;margin:0;text-wrap:balance;lett
 @keyframes shake{0%,100%{translate:0 0}20%{translate:-12px 6px}40%{translate:10px -8px}60%{translate:-8px -4px}80%{translate:6px 8px}}
 
 @media (max-width:560px){
-  .collage{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}
-  .polaroid:nth-child(n){margin-top:0}
-  .polaroid:nth-child(even){margin-top:14px}
+  .collage{columns:2;column-gap:14px}
 }
 @media (prefers-reduced-motion:reduce){
-  .gift,.cake-btn,.cd,.sp,.flame,.bars b,.boo-in{animation:none!important}
+  .gift,.cake-btn,.cd,.sp,.flame,.boo-in{animation:none!important}
   .screen,.tile{transition:none;animation:none}
   #boo::before{animation-duration:.01s}
 }
@@ -224,7 +214,6 @@ h1,h2{font-family:var(--display);font-weight:500;margin:0;text-wrap:balance;lett
     <div class="stage">
       <h2 class="title-big" style="font-size:clamp(30px,7vw,52px)">Our favorite moments</h2>
       <div class="collage" id="collage"></div>
-      <p class="note">Tap a frame to put a photo in it</p>
     </div>
   </section>
 
@@ -262,7 +251,7 @@ h1,h2{font-family:var(--display);font-weight:500;margin:0;text-wrap:balance;lett
         <p class="to">Dear <span id="nm3"></span>,</p>
         <div id="msg"></div>
         <p class="from" id="from"></p>
-        <span class="seal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.4C.9 8 3 4.5 6.5 4.5c2 0 3.6 1.1 5.5 3 1.9-1.9 3.5-3 5.5-3C21 4.5 23.100 8 21.600 11.600 19.500 16.400 12 21 12 21z"/></svg></span>
+        <span class="seal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.4C.9 8 3 4.5 6.5 4.5c2 0 3.6 1.1 5.5 3 1.9-1.9 3.5-3 5.5-3C21 4.5 23.1 8 21.6 11.6 19.5 16.4 12 21 12 21z"/></svg></span>
       </article>
     </div>
   </section>
@@ -309,7 +298,7 @@ h1,h2{font-family:var(--display);font-weight:500;margin:0;text-wrap:balance;lett
 </div>
 
 <script>
-/* ---- Edit these three things ---- */
+/* ---- Edit these things ---- */
 const NAME = "Beautiful";
 const PLAYLIST_URL = "https://open.spotify.com/artist/1DlYnIiliftt6R21Y5NOW2";   // Adie's artist page for now; swap in the exact playlist link
 const TAHANAN_URL = "https://open.spotify.com/track/5CUQnKjA6nlteCnxMKsjIu";
@@ -328,7 +317,11 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 ["nm0","nm1","nm2","nm3","boo-name"].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = NAME; });
 $("#playlist").href = PLAYLIST_URL;
 $("#tahanan").href = TAHANAN_URL;
+$("#from").textContent = FROM;
+$("#msg").innerHTML = MESSAGE.map(() => "<p></p>").join("");
+$$("#msg p").forEach((p, i) => p.textContent = MESSAGE[i]);
 
+/* random Adie song */
 const SONGS = [
   { t: "Mahika" }, { t: "Paraluman" }, { t: "Tahanan", url: TAHANAN_URL }, { t: "Kursunada" },
   { t: "Dungaw" }, { t: "Luha" }, { t: "Kabado" }, { t: "Sawa Na" }, { t: "Oh, Giliw" }, { t: "balik" }
@@ -343,9 +336,6 @@ function nextPick(){
 }
 nextPick();
 $("#random").addEventListener("click", () => setTimeout(nextPick, 400));
-$("#from").textContent = FROM;
-$("#msg").innerHTML = MESSAGE.map(t => "<p></p>").join("");
-$$("#msg p").forEach((p, i) => p.textContent = MESSAGE[i]);
 
 /* sparkles */
 (function(){
@@ -380,25 +370,13 @@ $("#gift").addEventListener("click", () => {
 
 /* photos */
 (function(){
-  const frames = [
-    ["#ffd1e3","#ffb3c8","Smile"],["#d6c8ff","#b7a8ff","Golden hour"],["#ffe2c4","#ffc2a1","Best day"],
-    ["#c9ecff","#a6d4ff","Silly us"],["#ffd6e0","#e6b8ff","Cozy"],["#fff0c2","#ffd0a8","Always"]
+  const shots = [
+    ["photos/p1.jpg","Road trip"],["photos/p2.jpg","Beach day"],["photos/p3.jpg","Night market"],
+    ["photos/p4.jpg","Us two"],["photos/p5.jpg","Golden lights"],["photos/p6.jpg","Coffee break"]
   ];
-  const cam = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
-  $("#collage").innerHTML = frames.map((f, i) =>
-    `<label class="polaroid"><input type="file" accept="image/*" id="ph${i}" hidden><div class="ph" style="--a:${f[0]};--b:${f[1]}">${cam}</div><div class="cap">${f[2]}</div></label>`
+  $("#collage").innerHTML = shots.map(s =>
+    `<figure class="polaroid"><div class="ph"><img src="${s[0]}" alt="${s[1]}" loading="lazy"></div><figcaption class="cap">${s[1]}</figcaption></figure>`
   ).join("");
-  $$("#collage input").forEach(inp => inp.addEventListener("change", () => {
-    const file = inp.files && inp.files[0]; if (!file) return;
-    const r = new FileReader();
-    r.onload = () => {
-      const ph = inp.parentElement.querySelector(".ph");
-      let img = ph.querySelector("img");
-      if (!img) { img = document.createElement("img"); img.alt = ""; ph.appendChild(img); }
-      img.src = r.result;
-    };
-    r.readAsDataURL(file);
-  }));
 })();
 
 /* audio (cake surprise sting only) */
@@ -417,7 +395,7 @@ function sting(){
   o.type = "sawtooth"; o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(1100, t + .18);
   g.gain.setValueAtTime(.5, t); g.gain.exponentialRampToValueAtTime(.001, t + .5);
   o.connect(g); g.connect(out); o.start(t); o.stop(t + .55);
-  [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+  [523.25, 659.25, 783.99, 1046.5].forEach(f => {
     const c = ac.createOscillator(), cg = ac.createGain();
     c.type = "triangle"; c.frequency.value = f;
     cg.gain.setValueAtTime(0, t + .12); cg.gain.linearRampToValueAtTime(.35, t + .16);
