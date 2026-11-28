@@ -1,0 +1,482 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Birthday Surprise</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:wght@400;500;600&family=Caveat:wght@500;600&display=swap">
+<style>
+/* Layout concept: one-screen stage; a gift opens onto four glass tiles, each leading to its own full-screen room. Single deliberate look: berry night with blush light. */
+:root{
+  --bg:#1a0f1e;
+  --bg2:#2b1432;
+  --rose:#ff8fb1;
+  --peach:#ffc9a8;
+  --gold:#ffd98a;
+  --ink:#fff1f4;
+  --muted:#d9b7c6;
+  --glass:rgba(255,255,255,.07);
+  --glass-strong:rgba(255,255,255,.12);
+  --line:rgba(255,200,220,.24);
+  --paper:#fff3ef;
+  --paper-ink:#4a2238;
+  --display:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --body:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --hand:'Caveat','Segoe Script','Bradley Hand',cursive;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:
+    radial-gradient(60% 45% at 18% 12%, rgba(255,143,177,.20), transparent 70%),
+    radial-gradient(55% 45% at 88% 90%, rgba(255,201,168,.14), transparent 70%),
+    var(--bg);
+  color:var(--ink);
+  font-family:var(--body);
+  overflow:hidden;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+  padding-block:0;
+  -webkit-tap-highlight-color:transparent;
+}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+button:focus-visible,a:focus-visible,label:focus-within{outline:2px solid var(--gold);outline-offset:3px}
+
+#sparkles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.sp{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:var(--peach);opacity:0;left:var(--x);top:var(--y);box-shadow:0 0 8px 2px rgba(255,201,168,.55);animation:twinkle var(--d) ease-in-out infinite;animation-delay:var(--l)}
+@keyframes twinkle{0%,100%{opacity:0;transform:translateY(0) scale(.6)}50%{opacity:.85;transform:translateY(-14px) scale(1)}}
+
+#app{position:relative;z-index:1;height:100%;max-width:1100px;margin:0 auto}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;opacity:0;visibility:hidden;pointer-events:none;transform:scale(.98);transition:opacity .45s ease,transform .45s ease,visibility 0s linear .45s}
+.screen.active{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition:opacity .45s ease,transform .45s ease}
+.stage{margin:auto;width:100%;padding-block:76px 40px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px}
+
+.back{position:absolute;top:14px;left:0;z-index:5;display:inline-flex;align-items:center;gap:8px;padding:10px 16px 10px 12px;border-radius:999px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:14px;font-weight:500;color:var(--ink);transition:background .2s}
+.back:hover{background:var(--glass-strong)}
+.back svg{width:18px;height:18px}
+
+h1,h2{font-family:var(--display);font-weight:500;margin:0;text-wrap:balance;letter-spacing:.01em}
+.eyebrow{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin:0}
+.hint{font-size:14px;color:var(--muted);margin:0;max-width:34ch}
+
+/* gift */
+.gift{width:min(58vw,250px);aspect-ratio:1;display:block;animation:heart 1.5s ease-in-out infinite;transform-origin:50% 70%;filter:drop-shadow(0 18px 40px rgba(255,143,177,.45))}
+.gift svg{width:100%;height:100%;overflow:visible;display:block}
+.gift .lid{transform-origin:50% 100%;transform-box:fill-box;transition:transform .6s cubic-bezier(.3,1.6,.5,1)}
+.gift.open{animation:none}
+.gift.open .lid{transform:translateY(-46px) rotate(-14deg)}
+.gift.open .burst{opacity:1}
+.burst{opacity:0;transition:opacity .3s .2s}
+@keyframes heart{0%,100%{transform:scale(1)}14%{transform:scale(1.1)}28%{transform:scale(1)}42%{transform:scale(1.07)}70%{transform:scale(1)}}
+.title-big{font-size:clamp(34px,8vw,64px);line-height:1.05;font-style:italic}
+.title-big span{color:var(--rose)}
+
+/* menu */
+.menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:min(100%,400px)}
+.tile{aspect-ratio:1;border-radius:26px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;transition:transform .25s,background .25s,border-color .25s;animation:rise .6s both}
+.tile:nth-child(2){animation-delay:.08s}.tile:nth-child(3){animation-delay:.16s}.tile:nth-child(4){animation-delay:.24s}
+.tile:hover{transform:translateY(-4px);background:var(--glass-strong);border-color:var(--rose)}
+.tile:active{transform:scale(.97)}
+.tile svg{width:clamp(40px,12vw,56px);height:clamp(40px,12vw,56px);color:var(--peach)}
+.tile span{font-family:var(--display);font-size:clamp(20px,5vw,26px);font-style:italic}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* photos */
+.collage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 18px;width:min(100%,760px);padding:6px}
+.polaroid{display:block;background:var(--paper);padding:10px 10px 8px;border-radius:4px;box-shadow:0 14px 30px rgba(0,0,0,.4);transform:rotate(var(--r));transition:transform .25s;cursor:pointer;color:var(--paper-ink)}
+.polaroid:hover{transform:rotate(0) scale(1.04);z-index:2}
+.polaroid:nth-child(1){--r:-3deg}.polaroid:nth-child(2){--r:2deg;margin-top:14px}.polaroid:nth-child(3){--r:-1.5deg}
+.polaroid:nth-child(4){--r:2.5deg}.polaroid:nth-child(5){--r:-2.5deg;margin-top:14px}.polaroid:nth-child(6){--r:1.5deg}
+.ph{position:relative;aspect-ratio:4/5;border-radius:2px;overflow:hidden;display:grid;place-items:center;background:linear-gradient(150deg,var(--a),var(--b))}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph svg{width:34%;height:34%;color:rgba(74,34,56,.45)}
+.cap{font-family:var(--hand);font-size:22px;text-align:center;padding-top:6px;line-height:1}
+.note{font-size:13px;color:var(--muted);margin:4px 0 0}
+
+/* music */
+.player{width:min(100%,460px);background:var(--glass);border:1px solid var(--line);border-radius:28px;padding:28px 24px 24px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:flex;flex-direction:column;align-items:center;gap:20px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.cd{width:min(62vw,210px);aspect-ratio:1;border-radius:50%;position:relative;background:conic-gradient(from 30deg,#ffd1e3,#c9b6ff,#b6e8ff,#fff0c2,#ffc2d6,#d6c2ff,#ffd1e3);box-shadow:0 10px 30px rgba(255,143,177,.35),inset 0 0 0 6px rgba(255,255,255,.18);animation:spin 7s linear infinite}
+.cd.on{animation-play-state:running}
+.cd::before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 5px,rgba(255,255,255,.12) 5px 6px)}
+.cd::after{content:"";position:absolute;inset:36%;border-radius:50%;background:var(--bg2);box-shadow:0 0 0 6px rgba(255,255,255,.55);}
+.cd i{position:absolute;inset:47%;border-radius:50%;background:var(--bg);z-index:2}
+@keyframes spin{to{transform:rotate(360deg)}}
+.track{margin:0;font-family:var(--display);font-size:26px;font-style:italic}
+.artist{margin:2px 0 0;font-size:13px;color:var(--muted);letter-spacing:.06em}
+.controls{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;transition:transform .2s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:linear-gradient(135deg,var(--rose),var(--peach));color:#3a1328}
+.btn.ghost{border:1px solid var(--line);color:var(--ink);background:var(--glass)}
+.btn.ghost:hover{background:var(--glass-strong)}
+.btn svg{width:18px;height:18px}
+.bars{display:flex;gap:3px;align-items:flex-end;height:16px}
+.bars b{width:3px;background:var(--rose);border-radius:2px;height:4px}
+.on-air .bars b{animation:eq .8s ease-in-out infinite}
+.on-air .bars b:nth-child(2){animation-delay:.2s}.on-air .bars b:nth-child(3){animation-delay:.4s}
+@keyframes eq{0%,100%{height:4px}50%{height:16px}}
+
+/* letter */
+.letter{width:min(100%,520px);background:var(--paper);color:var(--paper-ink);border-radius:6px;padding:38px clamp(22px,6vw,42px) 34px;text-align:left;position:relative;box-shadow:0 26px 60px rgba(0,0,0,.45);transform:rotate(-1deg);animation:unfold .9s cubic-bezier(.2,.8,.2,1) both;background-image:repeating-linear-gradient(transparent 0 33px,rgba(74,34,56,.09) 33px 34px)}
+.letter::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,var(--rose),var(--peach),var(--gold));border-radius:6px 6px 0 0}
+.letter p{font-family:var(--hand);font-size:clamp(22px,5.4vw,27px);line-height:34px;margin:0}
+.letter .to{font-weight:600;font-size:clamp(26px,6vw,32px);margin-bottom:6px}
+.letter .from{text-align:right;margin-top:8px}
+.seal{position:absolute;right:20px;bottom:-18px;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9db8,#d84a73);display:grid;place-items:center;box-shadow:0 6px 14px rgba(0,0,0,.35)}
+.seal svg{width:22px;height:22px;color:#ffe3ea}
+@keyframes unfold{from{opacity:0;transform:translateY(40px) rotate(-4deg) scale(.94)}to{opacity:1;transform:translateY(0) rotate(-1deg)}}
+
+/* cake */
+.cake-btn{display:block;width:min(70vw,300px);aspect-ratio:240/260;animation:heart 1.6s ease-in-out infinite;transform-origin:50% 85%;filter:drop-shadow(0 18px 36px rgba(255,143,177,.4))}
+.cake-btn svg{width:100%;height:100%;display:block;overflow:visible}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick .5s ease-in-out infinite alternate;transition:opacity .35s,transform .35s}
+.flame:nth-of-type(2){animation-delay:.15s}.flame:nth-of-type(3){animation-delay:.3s}
+@keyframes flick{from{transform:scaleY(1) rotate(-3deg)}to{transform:scaleY(1.15) rotate(3deg)}}
+.blown .flame{animation:none;opacity:0;transform:scale(.2) translateY(-10px)}
+.blown.cake-btn{animation:none}
+.wish{font-family:var(--display);font-style:italic;font-size:clamp(22px,5vw,30px);margin:0;min-height:1.2em}
+
+/* jumpscare */
+#boo{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;flex-direction:column;gap:20px;text-align:center;padding:24px;background:radial-gradient(circle at 50% 45%,#ff5c8a 0%,#c2185b 55%,#4a0a2b 100%);overflow:hidden}
+#boo.show{display:flex}
+#boo::before{content:"";position:absolute;inset:0;background:#fff;animation:flash .5s ease-out forwards;z-index:3;pointer-events:none}
+@keyframes flash{from{opacity:1}to{opacity:0}}
+#boo canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.boo-in{position:relative;z-index:2;animation:slam .7s cubic-bezier(.2,1.8,.4,1) both,shake .5s .2s 2}
+.boo-in small{display:block;font-size:clamp(14px,3.6vw,20px);letter-spacing:.4em;text-transform:uppercase;color:#ffe3ea;margin-bottom:8px}
+.boo-in h2{font-size:clamp(56px,17vw,150px);line-height:.92;font-style:italic;font-weight:600;color:#fff;text-shadow:0 6px 0 rgba(74,10,43,.55),0 0 40px rgba(255,255,255,.4)}
+.boo-in p{font-family:var(--hand);font-size:clamp(28px,7vw,48px);margin:14px 0 0;color:var(--gold)}
+#boo .btn{position:relative;z-index:2;animation:rise .6s .9s both}
+@keyframes slam{0%{transform:scale(.05) rotate(-12deg);opacity:0}60%{transform:scale(1.25) rotate(3deg);opacity:1}100%{transform:scale(1) rotate(0)}}
+@keyframes shake{0%,100%{translate:0 0}20%{translate:-12px 6px}40%{translate:10px -8px}60%{translate:-8px -4px}80%{translate:6px 8px}}
+
+@media (max-width:560px){
+  .collage{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}
+  .polaroid:nth-child(n){margin-top:0}
+  .polaroid:nth-child(even){margin-top:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  .gift,.cake-btn,.cd,.sp,.flame,.bars b,.boo-in{animation:none!important}
+  .screen,.tile{transition:none;animation:none}
+  #boo::before{animation-duration:.01s}
+}
+</style>
+
+<div id="sparkles" aria-hidden="true"></div>
+
+<main id="app">
+
+  <!-- 1. Gift -->
+  <section class="screen active" id="s-gift" aria-label="Gift">
+    <div class="stage">
+      <p class="eyebrow">a little something for you</p>
+      <button class="gift" id="gift" aria-label="Open your gift">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <g class="burst">
+            <circle cx="100" cy="60" r="4" fill="#ffd98a"/><circle cx="50" cy="40" r="3" fill="#ff8fb1"/><circle cx="150" cy="38" r="3" fill="#ffc9a8"/><circle cx="30" cy="80" r="2.5" fill="#ffd98a"/><circle cx="172" cy="78" r="2.5" fill="#ff8fb1"/>
+          </g>
+          <rect x="30" y="92" width="140" height="92" rx="8" fill="#ff8fb1"/>
+          <rect x="88" y="92" width="24" height="92" fill="#ffd98a"/>
+          <rect x="30" y="92" width="140" height="10" fill="rgba(0,0,0,.12)"/>
+          <g class="lid">
+            <rect x="22" y="66" width="156" height="34" rx="8" fill="#ffa6c1"/>
+            <rect x="88" y="66" width="24" height="34" fill="#ffe29d"/>
+            <path d="M100 66 C80 30 46 38 60 60 C70 72 92 68 100 66Z" fill="#ffd98a"/>
+            <path d="M100 66 C120 30 154 38 140 60 C130 72 108 68 100 66Z" fill="#ffd98a"/>
+            <circle cx="100" cy="64" r="9" fill="#f5b94a"/>
+          </g>
+        </svg>
+      </button>
+      <p class="hint">Tap the gift to open it</p>
+    </div>
+  </section>
+
+  <!-- 2. Menu -->
+  <section class="screen" id="s-menu" aria-label="Menu">
+    <button class="back" data-go="s-gift"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Back</button>
+    <div class="stage">
+      <p class="eyebrow">for <span id="nm0"></span></p>
+      <h1 class="title-big">Happy Birthday,<br><span id="nm1"></span></h1>
+      <p class="hint">Pick something to open</p>
+      <div class="menu-grid">
+        <button class="tile" data-go="s-photos" aria-label="Photos">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="9" width="36" height="30" rx="5"/><circle cx="17" cy="20" r="3.5"/><path d="M6 34l11-9 8 7 6-5 11 9"/></svg>
+          <span>Images</span>
+        </button>
+        <button class="tile" data-go="s-music" aria-label="Music">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 34V12l20-4v22"/><circle cx="13" cy="34" r="5"/><circle cx="33" cy="30" r="5"/></svg>
+          <span>Music</span>
+        </button>
+        <button class="tile" data-go="s-letter" aria-label="Message">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="11" width="36" height="26" rx="5"/><path d="M8 15l16 12 16-12"/></svg>
+          <span>Message</span>
+        </button>
+        <button class="tile" data-go="s-cake" aria-label="Cake">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 7c-2 3-2 5 0 6 2-1 2-3 0-6z"/><path d="M24 13v6"/><rect x="11" y="19" width="26" height="9" rx="3"/><rect x="7" y="28" width="34" height="12" rx="3"/><path d="M7 34c4 3 6-3 10 0s6-3 10 0 6-3 10 0 4 1 4 0"/></svg>
+          <span>Cake</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Photos -->
+  <section class="screen" id="s-photos" aria-label="Photos">
+    <button class="back" data-go="s-menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Back</button>
+    <div class="stage">
+      <h2 class="title-big" style="font-size:clamp(30px,7vw,52px)">Our favorite moments</h2>
+      <div class="collage" id="collage"></div>
+      <p class="note">Tap a frame to put a photo in it</p>
+    </div>
+  </section>
+
+  <!-- 4. Music -->
+  <section class="screen" id="s-music" aria-label="Music">
+    <button class="back" data-go="s-menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Back</button>
+    <div class="stage">
+      <div class="player" id="player">
+        <div class="cd" id="cd"><i></i></div>
+        <div>
+          <p class="track">Adie, on shuffle</p>
+          <p class="artist">songs picked just for <span id="nm2"></span></p>
+          <p class="artist" id="upnext" aria-live="polite" style="color:var(--peach)"></p>
+        </div>
+        <div class="controls">
+          <a class="btn primary" id="random" href="https://open.spotify.com/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+            Play a random Adie song
+          </a>
+          <a class="btn ghost" id="tahanan" href="https://open.spotify.com/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm4.6 14.4a.7.7 0 01-1 .24c-2.7-1.65-6-2-10-1.1a.7.7 0 11-.3-1.37c4.3-1 8-.55 11 1.25.34.2.45.64.3.98zm1.3-2.9a.88.88 0 01-1.2.3c-3.1-1.9-7.7-2.45-11.3-1.35a.88.88 0 11-.5-1.7c4.1-1.25 9.2-.65 12.7 1.55.4.25.5.8.3 1.2zm.1-3c-3.7-2.2-9.7-2.4-13.2-1.35a1.05 1.05 0 11-.6-2c4-1.2 10.7-1 14.9 1.5a1.05 1.05 0 01-1.1 1.85z"/></svg>
+            Play Tahanan
+          </a>
+          <a class="btn ghost" id="playlist" href="https://open.spotify.com/" target="_blank" rel="noopener">Open the playlist</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Message -->
+  <section class="screen" id="s-letter" aria-label="Message">
+    <button class="back" data-go="s-menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Back</button>
+    <div class="stage">
+      <article class="letter" id="letter">
+        <p class="to">Dear <span id="nm3"></span>,</p>
+        <div id="msg"></div>
+        <p class="from" id="from"></p>
+        <span class="seal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.4C.9 8 3 4.5 6.5 4.5c2 0 3.6 1.1 5.5 3 1.9-1.9 3.5-3 5.5-3C21 4.5 23.100 8 21.600 11.600 19.500 16.400 12 21 12 21z"/></svg></span>
+      </article>
+    </div>
+  </section>
+
+  <!-- 6. Cake -->
+  <section class="screen" id="s-cake" aria-label="Cake">
+    <button class="back" data-go="s-menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Back</button>
+    <div class="stage">
+      <button class="cake-btn" id="cake" aria-label="Blow out the candles">
+        <svg viewBox="0 0 240 260" aria-hidden="true">
+          <ellipse cx="120" cy="226" rx="104" ry="16" fill="#f3d9e6"/>
+          <ellipse cx="120" cy="222" rx="104" ry="14" fill="#ffeaf3"/>
+          <rect x="40" y="150" width="160" height="70" rx="14" fill="#ff9db8"/>
+          <rect x="66" y="108" width="108" height="50" rx="12" fill="#ffc2d4"/>
+          <path d="M66 118c8 14 14 -4 22 8s14-10 22 6 14-12 22 6 14-8 22 4 8-8 8-10v-12H66z" fill="#fff0f5"/>
+          <path d="M40 160c10 16 16-4 26 8s16-12 26 8 16-14 26 6 16-12 26 8 16-14 26 6 8-4 8-6v-14H40z" fill="#fff0f5"/>
+          <circle cx="62" cy="196" r="3" fill="#ffd98a"/><circle cx="96" cy="204" r="3" fill="#fff"/><circle cx="130" cy="194" r="3" fill="#ffd98a"/><circle cx="162" cy="204" r="3" fill="#fff"/><circle cx="184" cy="190" r="3" fill="#ffd98a"/>
+          <rect x="91" y="72" width="8" height="38" rx="3" fill="#ffd98a"/>
+          <rect x="116" y="66" width="8" height="44" rx="3" fill="#a9e3ff"/>
+          <rect x="141" y="72" width="8" height="38" rx="3" fill="#ffd98a"/>
+          <path class="flame" d="M95 40c-7 9-7 16 0 20 7-4 7-11 0-20z" fill="#ffb347"/>
+          <path class="flame" d="M120 34c-7 9-7 16 0 20 7-4 7-11 0-20z" fill="#ffb347"/>
+          <path class="flame" d="M145 40c-7 9-7 16 0 20 7-4 7-11 0-20z" fill="#ffb347"/>
+          <path class="flame" d="M95 47c-3 4-3 8 0 10 3-2 3-5 0-10z" fill="#fff3b0"/>
+          <path class="flame" d="M120 41c-3 4-3 8 0 10 3-2 3-5 0-10z" fill="#fff3b0"/>
+          <path class="flame" d="M145 47c-3 4-3 8 0 10 3-2 3-5 0-10z" fill="#fff3b0"/>
+        </svg>
+      </button>
+      <p class="wish" id="wish">Make a wish</p>
+      <p class="hint" id="wish-hint">Tap the cake to blow out the candles</p>
+    </div>
+  </section>
+</main>
+
+<!-- Surprise -->
+<div id="boo" role="dialog" aria-modal="true" aria-label="Happy birthday">
+  <canvas id="confetti"></canvas>
+  <div class="boo-in">
+    <small>surprise</small>
+    <h2>Happy<br>Birthday</h2>
+    <p id="boo-name"></p>
+  </div>
+  <button class="btn primary" id="boo-close">Thank you</button>
+</div>
+
+<script>
+/* ---- Edit these three things ---- */
+const NAME = "Beautiful";
+const PLAYLIST_URL = "https://open.spotify.com/artist/1DlYnIiliftt6R21Y5NOW2";   // Adie's artist page for now; swap in the exact playlist link
+const TAHANAN_URL = "https://open.spotify.com/track/5CUQnKjA6nlteCnxMKsjIu";
+const FROM = "With all my love";
+const MESSAGE = [
+  "Today is all about you, and I hope it feels as bright as you make everything around you.",
+  "Thank you for the laughs, the calm, and the way you show up for the people you love.",
+  "May this year bring you every little thing you wished for, and a few things you didn't know to wish for.",
+  "Happy birthday. I'm so glad you're here."
+];
+/* --------------------------------- */
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+["nm0","nm1","nm2","nm3","boo-name"].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = NAME; });
+$("#playlist").href = PLAYLIST_URL;
+$("#tahanan").href = TAHANAN_URL;
+
+const SONGS = [
+  { t: "Mahika" }, { t: "Paraluman" }, { t: "Tahanan", url: TAHANAN_URL }, { t: "Kursunada" },
+  { t: "Dungaw" }, { t: "Luha" }, { t: "Kabado" }, { t: "Sawa Na" }, { t: "Oh, Giliw" }, { t: "balik" }
+];
+let pick = null;
+function nextPick(){
+  let n;
+  do { n = SONGS[Math.floor(Math.random() * SONGS.length)]; } while (n === pick);
+  pick = n;
+  $("#random").href = n.url || ("https://open.spotify.com/search/" + encodeURIComponent("Adie " + n.t));
+  $("#upnext").textContent = "Up next: " + n.t;
+}
+nextPick();
+$("#random").addEventListener("click", () => setTimeout(nextPick, 400));
+$("#from").textContent = FROM;
+$("#msg").innerHTML = MESSAGE.map(t => "<p></p>").join("");
+$$("#msg p").forEach((p, i) => p.textContent = MESSAGE[i]);
+
+/* sparkles */
+(function(){
+  const box = $("#sparkles"); let h = "";
+  for (let i = 0; i < 26; i++) {
+    h += `<span class="sp" style="--x:${Math.random()*100}%;--y:${Math.random()*100}%;--s:${2+Math.random()*4}px;--d:${3+Math.random()*4}s;--l:${(Math.random()*5).toFixed(2)}s"></span>`;
+  }
+  box.innerHTML = h;
+})();
+
+/* navigation */
+let current = "s-gift";
+function go(id){
+  if (id === current) return;
+  if (current === "s-cake") resetCake();
+  $("#" + current).classList.remove("active");
+  $("#" + id).classList.add("active");
+  $("#" + id).scrollTop = 0;
+  current = id;
+}
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-go]");
+  if (t) go(t.dataset.go);
+});
+
+/* gift */
+$("#gift").addEventListener("click", () => {
+  const g = $("#gift");
+  g.classList.add("open");
+  setTimeout(() => { go("s-menu"); setTimeout(() => g.classList.remove("open"), 600); }, 750);
+});
+
+/* photos */
+(function(){
+  const frames = [
+    ["#ffd1e3","#ffb3c8","Smile"],["#d6c8ff","#b7a8ff","Golden hour"],["#ffe2c4","#ffc2a1","Best day"],
+    ["#c9ecff","#a6d4ff","Silly us"],["#ffd6e0","#e6b8ff","Cozy"],["#fff0c2","#ffd0a8","Always"]
+  ];
+  const cam = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+  $("#collage").innerHTML = frames.map((f, i) =>
+    `<label class="polaroid"><input type="file" accept="image/*" id="ph${i}" hidden><div class="ph" style="--a:${f[0]};--b:${f[1]}">${cam}</div><div class="cap">${f[2]}</div></label>`
+  ).join("");
+  $$("#collage input").forEach(inp => inp.addEventListener("change", () => {
+    const file = inp.files && inp.files[0]; if (!file) return;
+    const r = new FileReader();
+    r.onload = () => {
+      const ph = inp.parentElement.querySelector(".ph");
+      let img = ph.querySelector("img");
+      if (!img) { img = document.createElement("img"); img.alt = ""; ph.appendChild(img); }
+      img.src = r.result;
+    };
+    r.readAsDataURL(file);
+  }));
+})();
+
+/* audio (cake surprise sting only) */
+let ac = null;
+function ensureAC(){
+  if (!ac) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return false; ac = new C(); }
+  if (ac.state === "suspended") ac.resume();
+  return true;
+}
+
+/* sting */
+function sting(){
+  if (!ensureAC()) return;
+  const t = ac.currentTime, out = ac.createGain(); out.gain.value = .5; out.connect(ac.destination);
+  const o = ac.createOscillator(), g = ac.createGain();
+  o.type = "sawtooth"; o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(1100, t + .18);
+  g.gain.setValueAtTime(.5, t); g.gain.exponentialRampToValueAtTime(.001, t + .5);
+  o.connect(g); g.connect(out); o.start(t); o.stop(t + .55);
+  [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+    const c = ac.createOscillator(), cg = ac.createGain();
+    c.type = "triangle"; c.frequency.value = f;
+    cg.gain.setValueAtTime(0, t + .12); cg.gain.linearRampToValueAtTime(.35, t + .16);
+    cg.gain.exponentialRampToValueAtTime(.001, t + 1.6);
+    c.connect(cg); cg.connect(out); c.start(t + .12); c.stop(t + 1.7);
+  });
+}
+
+/* cake + surprise */
+let blown = false, confettiRaf = 0;
+function resetCake(){
+  blown = false;
+  $("#cake").classList.remove("blown");
+  $("#wish").textContent = "Make a wish";
+  $("#wish-hint").textContent = "Tap the cake to blow out the candles";
+}
+$("#cake").addEventListener("click", () => {
+  if (blown) return;
+  blown = true;
+  $("#cake").classList.add("blown");
+  $("#wish").textContent = "Wish made";
+  $("#wish-hint").textContent = "";
+  setTimeout(showBoo, 650);
+});
+function showBoo(){
+  const boo = $("#boo");
+  boo.classList.remove("show"); void boo.offsetWidth; boo.classList.add("show");
+  sting(); startConfetti();
+  $("#boo-close").focus({ preventScroll: true });
+}
+$("#boo-close").addEventListener("click", () => {
+  $("#boo").classList.remove("show");
+  cancelAnimationFrame(confettiRaf);
+  resetCake();
+});
+function startConfetti(){
+  const cv = $("#confetti"), ctx = cv.getContext("2d");
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  function size(){ cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; }
+  size(); addEventListener("resize", size);
+  const cols = ["#ffd98a","#fff","#ff8fb1","#ffc9a8","#a9e3ff","#d6c8ff"];
+  const P = Array.from({ length: 150 }, () => ({
+    x: Math.random() * cv.width, y: -Math.random() * cv.height * .6,
+    w: (6 + Math.random() * 8) * dpr, h: (10 + Math.random() * 10) * dpr,
+    vy: (2 + Math.random() * 4) * dpr, vx: (Math.random() - .5) * 3 * dpr,
+    r: Math.random() * 6, vr: (Math.random() - .5) * .3, c: cols[(Math.random() * cols.length) | 0]
+  }));
+  cancelAnimationFrame(confettiRaf);
+  (function frame(){
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    P.forEach(p => {
+      p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      if (p.y > cv.height + 20) { p.y = -20; p.x = Math.random() * cv.width; }
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.c;
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
+    });
+    confettiRaf = requestAnimationFrame(frame);
+  })();
+}
+</script>
+
+</body></html>
